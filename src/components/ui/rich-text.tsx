@@ -1,0 +1,25 @@
+import { Fragment } from "react";
+
+/**
+ * Renders plain text from the config, turning `backticks` into inline code.
+ * Everything else is shown as text (React escapes it), so no HTML is injected.
+ */
+export function RichText({ text }: { text: string }) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
+          <code
+            key={i}
+            className="rounded border border-line bg-raised px-1.5 py-0.5 font-mono text-[0.85em] text-ink"
+          >
+            {part.slice(1, -1)}
+          </code>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        ),
+      )}
+    </>
+  );
+}

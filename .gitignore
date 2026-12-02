@@ -1,0 +1,69 @@
+# ---- Dependencies ----
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ---- Next.js build output ----
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# ---- Environment files (secrets) ----
+# .env.example is NOT ignored: it documents the variables without real values.
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+# ---- Deployment ----
+.vercel/
+
+# ---- Testing and coverage ----
+coverage/
+.nyc_output/
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# ---- Editors and IDEs ----
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+
+# ---- OS files ----
+.DS_Store
+.AppleDouble
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---- Misc ----
+*.pem
+.cache/
+.eslintcache
+
+# Files the Claude desktop app saves into this folder; not part of the site
+Claude outputs/
+
+# Generated resume data (rebuilt by `npm run resume`)
+scripts/resume/resume.json
