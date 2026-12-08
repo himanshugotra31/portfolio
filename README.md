@@ -72,7 +72,7 @@ The layout and interactions take inspiration from [aahil-khan.xyz](https://www.a
 | Forms | `react-hook-form`, `zod`, `@hookform/resolvers` | One validation schema shared by the form and the API |
 | Email | `resend` | Sends contact form messages |
 | Icons | `lucide-react` | UI icons. GitHub and LinkedIn logos are inline SVGs in `icons.tsx`. |
-| Fonts | `@fontsource-variable/bricolage-grotesque`, `@fontsource/ibm-plex-sans` | Bundled with the site, so there are no Google Fonts requests |
+| Fonts | Google Sans via `next/font/google` | Downloaded at build time and served from the site, so visitors make no Google Fonts requests |
 | Server guard | `server-only` | Keeps the GitHub fetching code out of the browser bundle |
 | Linting | `eslint` 9, `eslint-config-next`, `@eslint/eslintrc` | Code checks |
 | Résumé | `docx`, `tsx` (dev), Python 3 + ReportLab | Generate the Word and PDF résumé from the site content (`npm run resume`) |

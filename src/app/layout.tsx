@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
+import { Google_Sans } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -11,6 +8,14 @@ import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { seo, site } from "@/config/site.config";
 import { shareImage } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
+
+// Google Sans for the whole site. next/font downloads it at build time and serves it
+// from this site, so visitors' browsers make no requests to Google.
+const googleSans = Google_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-google-sans",
+});
 
 // All values come from src/config/site.config.ts (seo and site); the share image from src/lib/seo.ts.
 
@@ -77,7 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       // Server-rendered with the default theme so the first paint is already correct.
       // A saved choice is applied by next-themes' inline script before paint.
-      className={site.defaultTheme}
+      className={`${site.defaultTheme} ${googleSans.variable}`}
       style={{ colorScheme: site.defaultTheme }}
       suppressHydrationWarning
     >
