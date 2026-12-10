@@ -7,7 +7,7 @@ import { site } from "@/config/site.config";
 
 /**
  * Theme handling.
- * - First visit: site.defaultTheme (dark), ignoring the OS light/dark setting.
+ * - First visit: site.defaultTheme (light), ignoring the OS light/dark setting.
  * - After the visitor uses the toggle, their choice is saved in localStorage
  *   under "theme" and used from then on.
  * - next-themes injects a tiny script that applies the saved theme before the

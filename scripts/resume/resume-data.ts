@@ -23,7 +23,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { experience as years, fdeProjects, hero, site, skills } from "../../src/config/site.config";
+import { experience as years, fdeProjects, site, skills } from "../../src/config/site.config";
 import { certifications, education, recognition } from "../../src/content/credentials";
 import { roles } from "../../src/content/experience";
 import { projects } from "../../src/content/projects";
@@ -32,9 +32,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 /* ------------------------------------------------------------------ Summary
- * Based on the intro: hero.heading = "Engineer across AI, Web, and Cloud Systems"
- * and hero.body, plus the About facts. Years come from the config. */
-const intro = hero.heading.replace("Engineer across", "").replace("Web, and Cloud Systems", "web and cloud systems").trim();
+ * Written for the résumé (the site hero is shorter), plus the About facts.
+ * Years come from the config. */
+const intro = "AI, web and cloud systems";
 const summary =
   `${site.title} working across ${intro}, with ${years.label} of backend and full stack experience building ` +
   "enterprise applications, RESTful APIs, database optimisation and system integrations. Builds practical, reliable and " +

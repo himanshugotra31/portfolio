@@ -91,11 +91,11 @@ export const site = {
   },
 
   /**
-   * Theme on a visitor's first visit: "dark" or "light". It applies whatever
-   * their operating system prefers. Once they use the toggle, their choice is
-   * saved in the browser and used on later visits instead.
+   * Theme every visitor sees first: "dark" or "light", regardless of their
+   * operating system setting. Once they use the toggle, their choice is saved
+   * in the browser and used on later visits instead.
    */
-  defaultTheme: "dark" as "dark" | "light",
+  defaultTheme: "light" as "dark" | "light",
 
   /* Feature toggles */
   features: {
@@ -111,9 +111,10 @@ export const site = {
  * 3. Hero (the first screen)
  * ------------------------------------------------------------------------- */
 export const hero = {
-  heading: "Engineer across AI, Web, and Cloud Systems",
-  body:
-    "I enjoy building practical, high-impact solutions across product layers. From AI-powered features and backend services to modern web apps and cloud deployments, I build systems that are reliable, scalable, and user-centered.",
+  /** The role line under your name, shown with "|" between items. */
+  roles: ["Full Stack Engineer", "AI & Agentic Systems", "Cloud"],
+  /** Short bio under the role line. Keep it to two or three sentences. */
+  body: `Full stack engineer with ${experience.label} building enterprise applications, REST APIs and system integrations. I turn messy business workflows into reliable, scalable software, and I'm now bringing LLMs and agentic AI into real products.`,
   /** Small line under the buttons. */
   footnote: `Currently ${site.currentRole} at ${site.currentCompany}, with ${experience.label} of building production software.`,
   primaryCta: { label: "See my work", href: "#work" },
