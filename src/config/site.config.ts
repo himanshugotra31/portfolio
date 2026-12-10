@@ -203,6 +203,7 @@ export const skills: SkillCategory[] = [
       "Laravel",
       "Java",
       "Spring Boot",
+      "Python",
       "RESTful APIs",
       "MVC architecture",
       "Object-oriented programming",
