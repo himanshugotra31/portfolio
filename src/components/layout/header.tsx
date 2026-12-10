@@ -112,7 +112,7 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
             download={site.resume.downloadName}
             className="hidden items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent sm:inline-flex"
           >
-            Résumé
+            Resume
             <ArrowDownToLine className="size-4" aria-hidden="true" />
           </a>
           {variant === "home" ? (
@@ -189,7 +189,7 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
                   download={site.resume.downloadName}
                   className="flex items-center justify-between rounded-lg border border-line-strong px-4 py-3 font-medium"
                 >
-                  Download résumé
+                  Download resume
                   <ArrowDownToLine className="size-4" aria-hidden="true" />
                 </a>
                 <a href={`mailto:${site.email}`} className="block break-all px-1 text-muted hover:text-ink">

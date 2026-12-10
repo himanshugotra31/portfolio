@@ -46,6 +46,8 @@ export const metadata: Metadata = {
     images: [site.photo.src],
   },
   robots: { index: true, follow: true },
+  // English only: stops Google Chrome from offering to translate the page.
+  other: { google: "notranslate" },
 };
 
 export const viewport: Viewport = {
@@ -80,6 +82,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      // English only: tells browsers and translation tools not to translate the site.
+      translate="no"
       // Server-rendered with the default theme so the first paint is already correct.
       // A saved choice is applied by next-themes' inline script before paint.
       className={`${site.defaultTheme} ${googleSans.variable}`}

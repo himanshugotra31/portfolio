@@ -1,10 +1,10 @@
 /**
  * Resume content, assembled from the website itself.
  *
- *   npm run resume        (runs this, then build-docx.mjs and build-pdf.py)
+ *   npm run resume        (runs this, then build-pdf.py)
  *
- * Writes scripts/resume/resume.json. The two builders turn it into
- * public/resume/Himanshu-Gotra-Resume.docx and .pdf, laid out on the
+ * Writes scripts/resume/resume.json. build-pdf.py turns it into
+ * public/resume/Himanshu-Gotra-Resume.pdf, laid out on the
  * reference template (section order, headings, fonts, spacing).
  *
  * Source of truth, nothing else:
@@ -154,10 +154,9 @@ const resume = {
     recognition: "Certifications & Recognition",
   },
   meta: { title: `${site.name} Resume`, subject: `Resume of ${site.name}, ${site.title}` },
-  // Output files: public/<site.resume.path> and public/<site.resume.docxPath>.
+  // Output file: public/<site.resume.path>.
   files: {
     pdf: join("public", site.resume.path.replace(/^\//, "")),
-    docx: join("public", site.resume.docxPath.replace(/^\//, "")),
   },
 };
 

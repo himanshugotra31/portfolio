@@ -13,7 +13,7 @@ left out on purpose: icons are not ATS friendly and come out as stray
 characters when the text is extracted.
 
 ATS: one column, real selectable text, no tables, text boxes, images or icons,
-nothing in the page header/footer. Keep in step with build-docx.mjs.
+nothing in the page header/footer.
 """
 import json
 import os

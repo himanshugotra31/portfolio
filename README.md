@@ -2,7 +2,7 @@
 
 The personal website of **Himanshu Gotra**, an engineer working across AI, web and cloud systems. It's built with Next.js, TypeScript and Tailwind CSS.
 
-Personal details live in **one config file**, `src/config/site.config.ts`. That covers your name, years of experience, contact links, résumé, photo, default theme, hero text, stats, SEO text, skills and the FDE projects. Longer copy lives in `src/content/`. Updating the site never requires editing components.
+Personal details live in **one config file**, `src/config/site.config.ts`. That covers your name, years of experience, contact links, resume, photo, default theme, hero text, stats, SEO text, skills and the FDE projects. Longer copy lives in `src/content/`. Updating the site never requires editing components.
 
 ![Home page, dark theme](docs/screenshots/home-dark.jpg)
 
@@ -52,7 +52,7 @@ The layout and interactions take inspiration from [aahil-khan.xyz](https://www.a
 - **Dark theme by default**, regardless of the visitor's OS setting, with a light toggle. A choice made with the toggle is remembered, and the right theme is applied before the first paint, so there's no flash. See [Default theme](#default-theme).
 - **Experience switcher:** pick a role from the list to see its details. It works with the arrow keys, and each role has a shareable link such as `/#role-quadrafort`.
 - **Contact form** with validation on both sides and spam protection (a hidden honeypot field plus rate limiting). It sends a clean HTML email with a plain-text fallback through **Resend** (see [Contact form email](#contact-form-email)). If Resend isn't set up or fails, it opens the visitor's email app with the message filled in.
-- **Résumé download:** an ATS-friendly PDF on your reference résumé layout, built from the site's own content and served from `public/resume/`. It's offered in the header, the mobile menu and the Contact section; the Contact section also offers the editable Word version. See [Resume](#resume).
+- **Resume download:** an ATS-friendly PDF on your reference resume layout, built from the site's own content and served from `public/resume/`. It's offered in the header, the mobile menu and the Contact section. See [Resume](#resume).
 - **Footer year** that updates itself, calculated in Indian Standard Time. See [Footer year](#footer-year).
 - **GitHub contribution heatmap:** built, but hidden until you switch it on.
 - **SEO:** page titles and descriptions, Open Graph and Twitter preview tags (using your profile photo), `Person` structured data (JSON-LD), `sitemap.xml`, `robots.txt` and canonical URLs.
@@ -75,11 +75,11 @@ The layout and interactions take inspiration from [aahil-khan.xyz](https://www.a
 | Fonts | Google Sans via `next/font/google` | Downloaded at build time and served from the site, so visitors make no Google Fonts requests |
 | Server guard | `server-only` | Keeps the GitHub fetching code out of the browser bundle |
 | Linting | `eslint` 9, `eslint-config-next`, `@eslint/eslintrc` | Code checks |
-| Résumé | `docx`, `tsx` (dev), Python 3 + ReportLab | Generate the Word and PDF résumé from the site content (`npm run resume`) |
+| Resume | `tsx` (dev), Python 3 + ReportLab | Generate the PDF resume from the site content (`npm run resume`) |
 
 ## Running locally
 
-**Prerequisites:** Node.js **20.9 or newer** (Next.js 16 requires it; the current LTS is recommended) and npm 10+. Python 3 with ReportLab is only needed to regenerate the résumé PDF.
+**Prerequisites:** Node.js **20.9 or newer** (Next.js 16 requires it; the current LTS is recommended) and npm 10+. Python 3 with ReportLab is only needed to regenerate the resume PDF.
 
 ```bash
 npm install
@@ -125,7 +125,7 @@ cp .env.example .env.local      # macOS / Linux
 
 | Variable | What it controls |
 | --- | --- |
-| `site.name` | Your full name: hero heading, page titles, footer, structured data. The first word goes on the first hero line and the rest on the second. |
+| `site.name` | Your full name: hero heading, page titles, footer, structured data. |
 | `site.initials` | The logo badge in the header. |
 | `site.title` | Your headline role ("Full Stack Engineer"): page titles, footer, structured data. |
 | `site.currentRole` | Current job title: hero footnote, About stats, Experience. |
@@ -137,10 +137,8 @@ cp .env.example .env.local      # macOS / Linux
 | `site.phone` | Phone number shown in Contact. The clickable link `site.phoneHref` is built from it automatically. |
 | `site.linkedin`, `site.github` | Social links in Contact and structured data. |
 | `site.githubUsername` | The account used for the GitHub heatmap. |
-| `site.resume.path` | URL of the résumé PDF: `/resume/Himanshu-Gotra-Resume.pdf`, which is the file `public/resume/Himanshu-Gotra-Resume.pdf`. Every "Résumé" download button uses it. See [Resume](#resume). |
+| `site.resume.path` | URL of the resume PDF: `/resume/Himanshu-Gotra-Resume.pdf`, which is the file `public/resume/Himanshu-Gotra-Resume.pdf`. Every "Resume" download button uses it. See [Resume](#resume). |
 | `site.resume.downloadName` | The file name visitors' browsers save the PDF as. |
-| `site.resume.docxPath` | URL of the Word copy: `/resume/Himanshu-Gotra-Resume.docx`. Shown as "Résumé (Word)" in the Contact section. Set it to `""` to hide that link. |
-| `site.resume.docxDownloadName` | The file name visitors' browsers save the Word copy as. |
 | `site.photo.src`, `.width`, `.height`, `.alt` | The profile photo, its real size in pixels, and its description for screen readers. It's also the image in link previews. |
 | `site.defaultTheme` | `"dark"` or `"light"`: the theme a visitor sees on their first visit. See [Default theme](#default-theme). |
 | `site.features.showGithub` | `true` shows the GitHub heatmap under Work. `false` hides it (the current setting). |
@@ -289,26 +287,24 @@ Next.js resizes the photo and converts it to modern formats automatically, so a 
 
 ### Where the files live
 
-Both résumé files live in **one place**, `public/resume/`. There are no other copies.
+The resume PDF lives in **one place**, `public/resume/`. There are no other copies.
 
 | File | URL on the site | Used by |
 | --- | --- | --- |
-| `public/resume/Himanshu-Gotra-Resume.pdf` | `/resume/Himanshu-Gotra-Resume.pdf` | Every "Résumé" download button (`site.resume.path`) |
-| `public/resume/Himanshu-Gotra-Resume.docx` | `/resume/Himanshu-Gotra-Resume.docx` | The "Résumé (Word)" link in Contact (`site.resume.docxPath`) |
+| `public/resume/Himanshu-Gotra-Resume.pdf` | `/resume/Himanshu-Gotra-Resume.pdf` | Every "Resume" download button (`site.resume.path`) |
 
-Next.js serves everything in `public/` from the site root, which is why the file `public/resume/x.pdf` has the URL `/resume/x.pdf`. Both links use the `download` attribute, so visitors save them as `Himanshu-Gotra-Resume.pdf` / `.docx` (`site.resume.downloadName` / `docxDownloadName`).
+Next.js serves everything in `public/` from the site root, which is why the file `public/resume/x.pdf` has the URL `/resume/x.pdf`. The download buttons use the `download` attribute, so visitors save it as `Himanshu-Gotra-Resume.pdf` (`site.resume.downloadName`).
 
 The generator scripts are in `scripts/resume/`:
 
 | File | Purpose |
 | --- | --- |
-| `resume-data.ts` | Collects the résumé content from the site and writes `scripts/resume/resume.json` (git-ignored) |
-| `build-docx.mjs` | Builds the Word file from `resume.json` (docx library) |
+| `resume-data.ts` | Collects the resume content from the site and writes `scripts/resume/resume.json` (git-ignored) |
 | `build-pdf.py` | Builds the PDF from `resume.json` (Python ReportLab) |
 
 ### Layout: the reference template
 
-Both files follow your reference résumé:
+The PDF follows your reference resume:
 
 - **Section order and headings:** Professional Summary, Technical Skills, Professional Experience, Key Projects, Education, Certifications & Recognition.
 - **Page and type:** A4 with 29.8 pt margins, Arial, dark navy-purple text (`#1C033C`). The name is centred at about 25 pt, and section headings are 14.35 pt over a thin rule.
@@ -321,13 +317,13 @@ Three things differ from the reference on purpose:
 2. **"Key Projects"** instead of "Key Projects & Technical Achievements", because every project on the site is a concept, not a delivered achievement. Each one is marked "(Concept)".
 3. **Real spaces between words.** The reference PDF was made with LaTeX and its text extracts with no spaces ("HimanshuGotra"), which hurts ATS parsing. These files extract cleanly.
 
-**Fonts:** the Word file uses Arial. The PDF embeds real Arial when the machine generating it has it (on Windows, `C:\Windows\Fonts\arial.ttf`). Otherwise it uses Liberation Sans, which has identical letter widths, and then Helvetica. The copy in the project was generated with Liberation Sans. Running `npm run resume` on Windows switches it to real Arial.
+**Fonts:** the PDF embeds real Arial when the machine generating it has it (on Windows, `C:\Windows\Fonts\arial.ttf`). Otherwise it uses Liberation Sans, which has identical letter widths, and then Helvetica. The copy in the project was generated with Liberation Sans. Running `npm run resume` on Windows switches it to real Arial.
 
 ### Where the content comes from
 
-Everything is read from the website, so the résumé and the site can't disagree:
+Everything is read from the website, so the resume and the site can't disagree:
 
-| Résumé part | Source |
+| Resume part | Source |
 | --- | --- |
 | Name, email, phone, LinkedIn, GitHub, location | `site` in `src/config/site.config.ts` |
 | Professional Summary | `site.title`, `hero.heading` ("Engineer across AI, Web, and Cloud Systems"), the About facts and `experience.label` (4+ years), condensed in `resume-data.ts` |
@@ -347,25 +343,24 @@ npm run resume
 | Command | What it does |
 | --- | --- |
 | `npm run resume:data` | Reads the config and content files and writes `scripts/resume/resume.json` |
-| `npm run resume:docx` | Builds `public/resume/Himanshu-Gotra-Resume.docx` |
 | `npm run resume:pdf` | Builds `public/resume/Himanshu-Gotra-Resume.pdf` |
 
-`resume:pdf` needs **Python 3** with ReportLab (`pip install reportlab`). On Windows, if `python` isn't found, run `py scripts/resume/build-pdf.py`. The résumé is currently two pages; if new content changes that, check that no heading is left alone at the bottom of page 1.
+`resume:pdf` needs **Python 3** with ReportLab (`pip install reportlab`). On Windows, if `python` isn't found, run `py scripts/resume/build-pdf.py`. The resume is currently two pages; if new content changes that, check that no heading is left alone at the bottom of page 1.
 
-**Keep the .docx and .pdf in sync with the site.** Both are built from the same data, so regenerate them together with `npm run resume` whenever you change your details, skills, experience or projects. If you edit the Word file by hand, export it to PDF from Word too. Otherwise the two files drift apart, and the site no longer matches either of them.
+**Keep the PDF in sync with the site.** It is built from the site's content, so regenerate it with `npm run resume` whenever you change your details, skills, experience or projects.
 
-### Replacing the files with a hand-made résumé
+### Replacing the files with a hand-made resume
 
-1. Save your résumé as PDF, and as Word if you want to offer that too.
-2. **Same file names (simplest):** name them `Himanshu-Gotra-Resume.pdf` and `Himanshu-Gotra-Resume.docx` and put them in `public/resume/`, replacing the current files. No code changes are needed.
-3. **Different file names:** put them in `public/resume/` (avoid spaces in names), then change `site.resume.path` and `site.resume.docxPath` in `src/config/site.config.ts` to match, for example `"/resume/Himanshu_Gotra_CV.pdf"`. Delete the old files so there's only one copy. To stop offering a Word version, set `docxPath: ""`.
+1. Save your resume as PDF.
+2. **Same file names (simplest):** name it `Himanshu-Gotra-Resume.pdf` and put it in `public/resume/`, replacing the current file. No code changes are needed.
+3. **Different file names:** put it in `public/resume/` (avoid spaces in names), then change `site.resume.path` in `src/config/site.config.ts` to match, for example `"/resume/Himanshu_Gotra_CV.pdf"`. Delete the old file so there's only one copy.
 4. Don't run `npm run resume` after replacing the files by hand: it would overwrite them with generated ones.
 
 ### Verifying the download
 
 1. Run `npm run build`, then `npm start` (or just `npm run dev`).
-2. Open <http://localhost:3000/resume/Himanshu-Gotra-Resume.pdf> (or your `site.resume.path`). The résumé should open, not a 404 page. Do the same for the `.docx` URL.
-3. Click **Résumé** in the header, **Download résumé** in the mobile menu, and **Résumé** and **Résumé (Word)** in the Contact section. Each should download the right file with the expected name.
+2. Open <http://localhost:3000/resume/Himanshu-Gotra-Resume.pdf> (or your `site.resume.path`). The resume should open, not a 404 page.
+3. Click **Resume** in the header, **Download resume** in the mobile menu, and **Resume** in the Contact section. Each should download the PDF with the expected name.
 4. After deploying, repeat step 2 on your live site. If you see an old version, do a hard refresh with Ctrl+F5.
 
 ## Footer year
@@ -386,7 +381,7 @@ Longer copy lives in `src/content/`. Each file is plain data with comments.
 
 | What you want to change | File | Notes |
 | --- | --- | --- |
-| Name, role, years, contact, links, résumé paths, photo, default theme, hero, stats, SEO, nav, skills, FDE projects | `src/config/site.config.ts` | See [The config file](#the-config-file-srcconfigsiteconfigts). |
+| Name, role, years, contact, links, resume paths, photo, default theme, hero, stats, SEO, nav, skills, FDE projects | `src/config/site.config.ts` | See [The config file](#the-config-file-srcconfigsiteconfigts). |
 | About heading, paragraphs and "What I work on" areas | `src/content/profile.ts` | Use `${experience.label}` in text to show the years from the config. |
 | Experience | `src/content/experience.ts` | Each role has an `id` (used in the link), `organization`, `title`, optional `period` and `location`, `kind`, `summary`, `highlights` and an optional `stack`. Leave `period` out rather than guessing dates. Roles appear newest first. |
 | Projects | `src/content/projects.ts` | See below. |
@@ -424,19 +419,17 @@ portfolio/
 │   └── screenshots/             Images used in this README (not part of the site)
 ├── public/                      Files served as-is from the site root
 │   ├── resume/
-│   │   ├── Himanshu-Gotra-Resume.pdf        Résumé PDF, the only copy (download buttons)
-│   │   └── Himanshu-Gotra-Resume.docx       Résumé Word version, the only copy (Contact link)
+│   │   ├── Himanshu-Gotra-Resume.pdf        Resume PDF, the only copy (download buttons)
 │   └── images/
 │       ├── himanshu-gotra-profile-photo.png Profile photo (About section and link previews)
 │       └── projects/                        Put project screenshots here (empty for now)
 ├── scripts/
 │   └── resume/
-│       ├── resume-data.ts       Collects résumé content from the config and content files into resume.json
-│       ├── build-docx.mjs       Builds public/resume/…docx on the reference layout
+│       ├── resume-data.ts       Collects resume content from the config and content files into resume.json
 │       └── build-pdf.py         Builds public/resume/…pdf on the reference layout (needs Python + ReportLab)
 └── src/
     ├── config/
-    │   └── site.config.ts       ★ Central config: personal details, years, links, résumé, photo, default theme, hero, stats, SEO, nav, skills, FDE projects
+    │   └── site.config.ts       ★ Central config: personal details, years, links, resume, photo, default theme, hero, stats, SEO, nav, skills, FDE projects
     ├── content/
     │   ├── profile.ts           About heading, paragraphs and focus areas
     │   ├── experience.ts        Roles shown in the Experience switcher
@@ -457,7 +450,7 @@ portfolio/
     │   └── api/contact/route.ts Contact form endpoint: validates, rate-limits, sends with Resend
     ├── components/
     │   ├── layout/
-    │   │   ├── header.tsx       Sticky header, active-section highlight, theme toggle, résumé button, mobile menu
+    │   │   ├── header.tsx       Sticky header, active-section highlight, theme toggle, resume button, mobile menu
     │   │   ├── footer.tsx       Footer with name, links and copyright
     │   │   ├── current-year.tsx Footer year in IST, refreshed in the browser
     │   │   └── back-to-top.tsx  Floating back-to-top button
@@ -510,7 +503,7 @@ Next.js generates `.next/` (the build output), `node_modules/` (installed packag
 | `npm start` | Serves the production build (run `npm run build` first) |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check without building |
-| `npm run resume` | Regenerates the résumé (.docx and .pdf) from the site content. See [Resume](#resume). |
+| `npm run resume` | Regenerates the resume PDF from the site content. See [Resume](#resume). |
 
 There's no automated test suite. Before you commit or deploy, run:
 
@@ -525,12 +518,12 @@ Then check in the browser:
 
 - `/`, `/work/commerceflow`, `/work/agentconnect`, `/work/infrapulse`, `/fde/docdrift`, `/fde/reprobot` (on the detail pages, try the header back link, Previous/Next and the bottom back link)
 - A made-up address such as `/abc` (it should show the 404 page)
-- `/sitemap.xml`, `/robots.txt`, `/resume/Himanshu-Gotra-Resume.pdf` and `/resume/Himanshu-Gotra-Resume.docx`
+- `/sitemap.xml`, `/robots.txt` and `/resume/Himanshu-Gotra-Resume.pdf`
 - That the first visit opens in dark (try a private window), then the theme toggle, the mobile menu (make the window narrow), the Experience switcher, and the contact form (submit it empty to see the validation messages)
 
 ## Pushing to GitHub
 
-The `.gitignore` already keeps out `node_modules`, build output, `.env.local` and OS/editor files. The photo, `public/resume/` with both résumé files, and `.env.example` are included. The generated `scripts/resume/resume.json` is ignored, because `npm run resume` rebuilds it.
+The `.gitignore` already keeps out `node_modules`, build output, `.env.local` and OS/editor files. The photo, `public/resume/` with the resume PDF, and `.env.example` are included. The generated `scripts/resume/resume.json` is ignored, because `npm run resume` rebuilds it.
 
 1. Create an empty repository on GitHub (no README or .gitignore), for example `portfolio`.
 2. In the project folder, run:
@@ -570,7 +563,7 @@ git push
 
 **Known limitations**
 
-- **The résumé contains only what the site contains.** It has no measurable results, no education months or coursework, no dates for the mentoring and teaching roles, and no certification dates, because the site doesn't have them yet. Add them to the content files, then run `npm run resume`.
+- **The resume contains only what the site contains.** It has no measurable results, no education months or coursework, no dates for the mentoring and teaching roles, and no certification dates, because the site doesn't have them yet. Add them to the content files, then run `npm run resume`.
 - **The contact form rate limit is per server instance**, held in memory. On Vercel each instance keeps its own count, so it's basic protection, not a hard limit. Resend's own limits also apply.
 - **Without `RESEND_API_KEY`**, the form can't send email itself and opens the visitor's email app instead.
 - **Email dark mode:** Gmail re-colours emails in dark mode by its own rules. The template was checked with a simulation of that, but every email app differs slightly.
@@ -597,4 +590,4 @@ This is a personal site, but suggestions are welcome through issues or pull requ
 - Components are Server Components by default. Add `"use client"` only when something needs state or browser APIs.
 - Run `npm run lint`, `npm run typecheck` and `npm run build` before opening a pull request.
 
-**License:** the code is available for reference. The personal content (text, photo and résumé) belongs to Himanshu Gotra and may not be reused without permission.
+**License:** the code is available for reference. The personal content (text, photo and resume) belongs to Himanshu Gotra and may not be reused without permission.

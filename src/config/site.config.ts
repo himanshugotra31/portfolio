@@ -64,19 +64,15 @@ export const site = {
   githubUsername: "himanshugotra31",
 
   /**
-   * Résumé files, kept in public/resume/ (Next.js serves public/ from the site
+   * Resume PDF, kept in public/resume/ (Next.js serves public/ from the site
    * root, so public/resume/x.pdf is the URL /resume/x.pdf). `path` is the PDF behind every
-   * "Résumé" download button; `docxPath` is the editable Word copy offered as a
-   * secondary link in the Contact section (set it to "" to hide that link).
-   * Paths are URLs starting with "/". `downloadName` / `docxDownloadName` are
-   * the file names visitors' browsers save them as.
-   * Regenerate both files with `npm run resume` (see README, "Resume").
+   * "Resume" download button; it is a URL starting with "/". `downloadName` is
+   * the file name visitors' browsers save it as.
+   * Regenerate it with `npm run resume` (see README, "Resume").
    */
   resume: {
     path: "/resume/Himanshu-Gotra-Resume.pdf",
     downloadName: "Himanshu-Gotra-Resume.pdf",
-    docxPath: "/resume/Himanshu-Gotra-Resume.docx" as string,
-    docxDownloadName: "Himanshu-Gotra-Resume.docx",
   },
 
   /**

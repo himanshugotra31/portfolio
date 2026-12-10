@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ArrowUpRight, FileText, Mail, Phone } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Mail, Phone } from "lucide-react";
 
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { site } from "@/config/site.config";
@@ -16,19 +16,7 @@ export function Contact() {
   const links: ContactLink[] = [
     { label: "LinkedIn", href: site.linkedin, icon: LinkedInIcon, external: true },
     { label: "GitHub", href: site.github, icon: GitHubIcon, external: true },
-    { label: "Résumé", href: site.resume.path, icon: ArrowDownToLine, download: site.resume.downloadName, title: "Download résumé (PDF)" },
-    // Editable Word copy, shown only when site.resume.docxPath is set.
-    ...(site.resume.docxPath
-      ? [
-          {
-            label: "Résumé (Word)",
-            href: site.resume.docxPath,
-            icon: FileText,
-            download: site.resume.docxDownloadName,
-            title: "Download résumé (Word)",
-          },
-        ]
-      : []),
+    { label: "Resume", href: site.resume.path, icon: ArrowDownToLine, download: site.resume.downloadName, title: "Download resume (PDF)" },
   ];
 
   return (
@@ -59,7 +47,7 @@ export function Contact() {
                 className="group inline-flex items-center gap-3 break-all font-display text-xl font-medium sm:text-2xl"
               >
                 <Mail className="size-5 shrink-0 text-accent" aria-hidden="true" />
-                <span className="border-b border-accent/60 pb-0.5 transition-colors group-hover:border-accent group-hover:text-accent">
+                <span className="transition-colors group-hover:text-accent">
                   {site.email}
                 </span>
               </a>
