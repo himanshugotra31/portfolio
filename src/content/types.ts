@@ -25,7 +25,7 @@ export type Role = {
   /** Shown in the list. Leave undefined rather than guessing dates. */
   period?: string;
   location?: string;
-  kind: "Full-time" | "Mentorship" | "Teaching";
+  kind: "Full-time" | "Internship" | "Mentorship" | "Teaching";
   summary: string;
   highlights: string[];
   stack?: string[];
@@ -97,4 +97,5 @@ export type Credential = {
   issuer: string;
   detail?: string;
   period?: string;
+  /** One sourced number, shown large with its sentence on the same line. */
 };

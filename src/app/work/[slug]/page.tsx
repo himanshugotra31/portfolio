@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <div id="top">
-      <Header variant="detail" back={{ href: "/#work", label: "All work" }} />
+      <Header variant="detail" back={{ href: "/#work", label: "All projects" }} />
       <main id="main">
         <article className="mx-auto w-full max-w-4xl px-5 pb-20 pt-12 sm:px-8 sm:pt-20">
           <header>
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                   width={1600}
                   height={1000}
                   sizes="(min-width: 896px) 420px, 100vw"
-                  className="h-auto w-full rounded-xl border border-line"
+                  className="h-auto w-full rounded-panel border border-line"
                 />
               ))}
             </div>
@@ -116,10 +116,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 <h2 className="text-sm font-semibold text-subtle">{isConcept ? "Proposed stack" : "Built with"}</h2>
                 <TagList items={project.stack} className="mt-3" />
               </div>
-              <div>
-                <h2 className="text-sm font-semibold text-subtle">Links</h2>
-                <ProjectLinks github={project.links.github} live={project.links.live} />
-              </div>
+              {project.links.github || project.links.live ? (
+                <div>
+                  <h2 className="text-sm font-semibold text-subtle">Links</h2>
+                  <ProjectLinks github={project.links.github} live={project.links.live} />
+                </div>
+              ) : null}
             </aside>
           </div>
         </article>
@@ -128,7 +130,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           label="More work"
           prev={{ href: `/work/${prev.slug}`, name: prev.name }}
           next={{ href: `/work/${next.slug}`, name: next.name }}
-          back={{ href: "/#work", label: "Back to all work" }}
+          back={{ href: "/#work", label: "Back to all projects" }}
         />
       </main>
       <Footer onHome={false} />

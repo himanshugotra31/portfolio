@@ -15,7 +15,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap gap-3">
           <LinkButton href="/">Go to the home page</LinkButton>
           <LinkButton href="/#work" variant="secondary">
-            See selected work
+            See my work
           </LinkButton>
         </div>
       </main>

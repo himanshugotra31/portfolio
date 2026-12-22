@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Google_Sans } from "next/font/google";
+import { Public_Sans } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { seo, site } from "@/config/site.config";
 import { shareImage } from "@/lib/seo";
 import { siteUrl } from "@/lib/utils";
 
-// Google Sans for the whole site. next/font downloads it at build time and serves it
-// from this site, so visitors' browsers make no requests to Google.
-const googleSans = Google_Sans({
+// Public Sans for the whole site; headings at 800. next/font downloads it at build
+// time and serves it from this site, so visitors' browsers make no requests to Google.
+const publicSans = Public_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
-  variable: "--font-google-sans",
+  variable: "--font-public-sans",
 });
 
 // All values come from src/config/site.config.ts (seo and site); the share image from src/lib/seo.ts.
@@ -86,7 +86,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       translate="no"
       // Server-rendered with the default theme so the first paint is already correct.
       // A saved choice is applied by next-themes' inline script before paint.
-      className={`${site.defaultTheme} ${googleSans.variable}`}
+      className={`${site.defaultTheme} ${publicSans.variable}`}
       style={{ colorScheme: site.defaultTheme }}
       suppressHydrationWarning
     >
@@ -105,7 +105,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           >
             Skip to content
           </a>
-          <SmoothScroll />
           {children}
         </ThemeProvider>
       </body>

@@ -28,7 +28,7 @@ export const fde = {
     "Products I would build as a forward deployed engineer: a real problem, how the system would work, where AI belongs, and what makes it hard. They are designs, not shipped products.",
   exploring: [
     "LLM APIs and tool calling",
-    "Agent orchestration",
+    "Coordinating several agents",
     "Retrieval over company documents",
     "Prompt design and evaluation",
     "Workflow automation",

@@ -13,7 +13,7 @@ export const projects: Project[] = [
   {
     slug: "commerceflow",
     name: "CommerceFlow",
-    tagline: "A scalable e-commerce backend",
+    tagline: "An e-commerce backend that keeps stock and payments in step",
     summary:
       "A concept for an e-commerce platform centred on product management, inventory control, order processing and payment integration.",
     status: "Concept",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
       { layer: "Channels", nodes: [{ label: "Web chat" }, { label: "Support console" }] },
       {
         layer: "Agent service",
-        nodes: [{ label: "Orchestrator" }, { label: "Tools" }, { label: "Handoff rules" }],
+        nodes: [{ label: "Controller" }, { label: "Tools" }, { label: "Handoff rules" }],
       },
       {
         layer: "Data & models",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     ],
     architectureNotes: [
       "FastAPI exposes chat and ticket endpoints to the web widget and the support console.",
-      "The orchestrator decides between answering, calling a tool or escalating, and records every step.",
+      "The controller decides between answering, calling a tool or escalating, and records every step.",
       "Tools are plain REST integrations with explicit permissions, so the agent can only do what it is allowed to.",
     ],
     links: {},

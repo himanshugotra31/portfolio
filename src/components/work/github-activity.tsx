@@ -29,7 +29,7 @@ export async function GitHubActivity({ username }: { username: string }) {
   });
 
   return (
-    <div className="rounded-2xl border border-line bg-surface/50 p-5 sm:p-7">
+    <div className="rounded-panel border border-line bg-surface/50 p-5 sm:p-7">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="font-display text-lg font-medium">
           {data.total.toLocaleString("en-IN")} contributions in the last year

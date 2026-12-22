@@ -1,10 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDownToLine, ArrowLeft, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { nav, site } from "@/config/site.config";
 import { cn } from "@/lib/utils";
@@ -54,16 +54,15 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-300",
-        scrolled ? "border-line bg-base/85 backdrop-blur-md" : "border-transparent bg-transparent",
+        scrolled ? "border-line bg-base" : "border-transparent bg-base",
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href={variant === "home" ? "#top" : "/"}
-          aria-label={`${site.name}, back to top`}
-          className="grid size-10 place-items-center rounded-lg border border-line-strong font-display text-sm font-bold tracking-tight transition-colors hover:border-accent hover:text-accent"
+          className="font-display text-[1.0625rem] font-extrabold text-ink tracking-[-0.02em] transition-colors hover:text-accent"
         >
-          {site.initials}
+          {site.name}
         </Link>
 
         {variant === "home" ? (
@@ -77,7 +76,7 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
                       href={item.href}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "relative block rounded-full px-3 py-2 text-sm transition-colors",
+                        "relative block rounded-panel px-3 py-2 text-sm transition-colors",
                         isActive ? "text-ink" : "text-muted hover:text-ink",
                       )}
                     >
@@ -98,9 +97,9 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
         ) : (
           <Link
             href={back.href}
-            className="mr-auto ml-2 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
+            className="mr-auto ml-2 inline-flex items-center gap-2 rounded-panel px-3 py-2 text-sm text-muted transition-colors hover:text-ink"
           >
-            <ArrowLeft className="size-4" aria-hidden="true" />
+            <span aria-hidden="true">←</span>
             {back.label}
           </Link>
         )}
@@ -109,11 +108,11 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
           <ThemeToggle />
           <a
             href={site.resume.path}
-            download={site.resume.downloadName}
-            className="hidden items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent sm:inline-flex"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 rounded-panel border border-line-strong px-4 py-2 text-sm font-semibold transition-colors hover:border-accent hover:text-accent sm:inline-flex"
           >
-            Resume
-            <ArrowDownToLine className="size-4" aria-hidden="true" />
+            View resume
           </a>
           {variant === "home" ? (
             <button
@@ -123,9 +122,9 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="grid size-10 place-items-center rounded-full border border-line-strong lg:hidden"
+              className="grid size-10 place-items-center rounded-panel border border-line-strong lg:hidden"
             >
-              <Menu className="size-4" aria-hidden="true" />
+              <MenuIcon className="size-4" />
             </button>
           ) : null}
         </div>
@@ -160,9 +159,9 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="grid size-10 place-items-center rounded-full border border-line-strong"
+                  className="grid size-10 place-items-center rounded-panel border border-line-strong"
                 >
-                  <X className="size-4" aria-hidden="true" />
+                  <CloseIcon className="size-4" />
                 </button>
               </div>
               <nav aria-label="Sections" className="mt-6">
@@ -173,7 +172,7 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
                         href={homeHref(item.href)}
                         onClick={() => setOpen(false)}
                         className={cn(
-                          "block rounded-lg px-3 py-3 font-display text-2xl font-medium transition-colors",
+                          "block rounded-panel px-3 py-3 font-display text-2xl font-bold transition-colors",
                           active === item.href.slice(1) ? "text-accent" : "text-ink hover:text-accent",
                         )}
                       >
@@ -186,11 +185,11 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
               <div className="mt-auto space-y-3 border-t border-line pt-6 text-sm">
                 <a
                   href={site.resume.path}
-                  download={site.resume.downloadName}
-                  className="flex items-center justify-between rounded-lg border border-line-strong px-4 py-3 font-medium"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-panel border border-line-strong px-4 py-3 font-medium"
                 >
-                  Download resume
-                  <ArrowDownToLine className="size-4" aria-hidden="true" />
+                  View resume (PDF)
                 </a>
                 <a href={`mailto:${site.email}`} className="block break-all px-1 text-muted hover:text-ink">
                   {site.email}

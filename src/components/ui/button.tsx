@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "ghost";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-panel text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink px-5 py-2.5 hover:brightness-110",
+  primary: "bg-accent text-accent-ink px-6 py-3 hover:brightness-110",
   secondary:
-    "border border-line-strong bg-surface/60 px-5 py-2.5 text-ink hover:border-accent hover:text-accent",
+    "border border-line-strong bg-surface px-5 py-2.5 text-ink hover:border-accent hover:text-accent",
   ghost: "px-3 py-2 text-muted hover:text-ink",
 };
 

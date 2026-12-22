@@ -19,12 +19,11 @@ export function ArchitectureDiagram({ architecture, name, size = "card", classNa
   return (
     <figure
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-soft",
-        page ? "p-5 sm:p-8" : "p-4 sm:p-8 lg:py-12",
+        "relative overflow-hidden rounded-panel border border-line-strong bg-surface",
+        page ? "p-5 sm:p-8" : "p-4 sm:p-6",
         className,
       )}
     >
-      <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-70" />
       <div className="relative flex items-stretch">
         {architecture.map((layer, i) => (
           <Fragment key={layer.layer}>

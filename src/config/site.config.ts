@@ -37,8 +37,6 @@ const phone = "+91-9675066299";
 
 export const site = {
   name: "Himanshu Gotra",
-  /** Shown in the logo badge in the header. */
-  initials: "HG",
   /** Your headline role. Used in the page title, footer and structured data. */
   title: "Full Stack Engineer",
   /** Current job, shown in the hero and About stats. */
@@ -107,14 +105,14 @@ export const site = {
  * 3. Hero (the first screen)
  * ------------------------------------------------------------------------- */
 export const hero = {
-  /** The role line under your name, shown with "|" between items. */
-  roles: ["Full Stack Engineer", "AI & Agentic Systems", "Cloud"],
+  /** Short line after the job title on the first screen. */
+  motto: "Tools evolve. Craft remains.",
   /** Short bio under the role line. Keep it to two or three sentences. */
-  body: `Full stack engineer with ${experience.label} building enterprise applications, REST APIs and system integrations. I turn messy business workflows into reliable, scalable software, and I'm now bringing LLMs and agentic AI into real products.`,
+  body: `I build enterprise web applications in PHP and CodeIgniter, the REST APIs behind them, and the integrations that connect them to the rest of a business, such as CTI/VoIP calling inside customer support tools. Now I'm applying LLMs and agents to the same kind of workflow.`,
   /** Small line under the buttons. */
-  footnote: `Currently ${site.currentRole} at ${site.currentCompany}, with ${experience.label} of building production software.`,
+  footnote: `${experience.label} of building production software. Based in ${site.location}.`,
   primaryCta: { label: "See my work", href: "#work" },
-  secondaryCta: { label: "Get in touch", href: "#contact" },
+  secondaryCta: { label: "Contact", href: "#contact" },
 };
 
 /* ---------------------------------------------------------------------------
@@ -162,6 +160,7 @@ export const nav: NavItem[] = [
   { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
   { label: "FDE & AI", href: "#fde" },
+  { label: "Education", href: "#credentials" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -282,7 +281,7 @@ export const skills: SkillCategory[] = [
  *  STATUS
  *    "Concept" (designed, not built), "In progress" or "Shipped".
  *    Optional `links: { github: "https://...", live: "https://..." }` replace
- *    the "coming soon" placeholders on the detail page.
+ *    show a Links block on the detail page.
  * ------------------------------------------------------------------------- */
 export const fdeProjects: FdeProject[] = [
   {
@@ -324,7 +323,7 @@ export const fdeProjects: FdeProject[] = [
       {
         title: "Deciding and drafting",
         detail:
-          "For each affected doc, AI judges whether the text is now actually wrong and drafts the correction.",
+          "For each affected doc, AI judges whether the text is now wrong and drafts the correction.",
       },
       {
         title: "Telling the developer",

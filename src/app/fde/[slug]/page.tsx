@@ -1,4 +1,3 @@
-import { Bot, Cog } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -62,7 +61,7 @@ export default async function FdeProjectPage({ params }: { params: Promise<Param
 
   return (
     <div id="top">
-      <Header variant="detail" back={{ href: "/#fde", label: "FDE projects" }} />
+      <Header variant="detail" back={{ href: "/#fde", label: "All projects" }} />
       <main id="main">
         <article className="mx-auto w-full max-w-4xl px-5 pb-20 pt-12 sm:px-8 sm:pt-20">
           <header>
@@ -106,18 +105,16 @@ export default async function FdeProjectPage({ params }: { params: Promise<Param
                   Where AI is used, and where it isn&apos;t
                 </h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-line bg-surface p-5">
+                  <div className="rounded-panel border border-line bg-surface p-5">
                     <h3 className="flex items-center gap-2 font-semibold">
-                      <Cog className="size-4 text-muted" aria-hidden="true" />
                       Fixed rules, no AI
                     </h3>
                     <div className="mt-4 text-muted">
                       <BulletList items={project.aiSplit.rules.map((t) => <RichText key={t} text={t} />)} tone="muted" />
                     </div>
                   </div>
-                  <div className="rounded-xl border border-accent/40 bg-accent-soft p-5">
+                  <div className="rounded-panel border border-accent/40 bg-accent-soft p-5">
                     <h3 className="flex items-center gap-2 font-semibold">
-                      <Bot className="size-4 text-accent" aria-hidden="true" />
                       AI
                     </h3>
                     <div className="mt-4 text-muted">
@@ -150,10 +147,12 @@ export default async function FdeProjectPage({ params }: { params: Promise<Param
                 <h2 className="text-sm font-semibold text-subtle">Connects to</h2>
                 <TagList items={project.connectsTo} className="mt-3" />
               </div>
-              <div>
-                <h2 className="text-sm font-semibold text-subtle">Links</h2>
-                <ProjectLinks github={project.links?.github} live={project.links?.live} />
-              </div>
+              {project.links?.github || project.links?.live ? (
+                <div>
+                  <h2 className="text-sm font-semibold text-subtle">Links</h2>
+                  <ProjectLinks github={project.links?.github} live={project.links?.live} />
+                </div>
+              ) : null}
             </aside>
           </div>
         </article>
@@ -162,7 +161,7 @@ export default async function FdeProjectPage({ params }: { params: Promise<Param
           label="More FDE projects"
           prev={{ href: `/fde/${prev.slug}`, name: prev.name }}
           next={{ href: `/fde/${next.slug}`, name: next.name }}
-          back={{ href: "/#fde", label: "Back to FDE projects" }}
+          back={{ href: "/#fde", label: "Back to all projects" }}
         />
       </main>
       <Footer onHome={false} />

@@ -1,37 +1,37 @@
-import { Award, BadgeCheck, GraduationCap } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-
 import { Section } from "@/components/ui/section";
 import { certifications, education, recognition } from "@/content/credentials";
 import type { Credential } from "@/content/types";
 
-const columns: { title: string; icon: LucideIcon; items: Credential[] }[] = [
-  { title: "Education", icon: GraduationCap, items: education },
-  { title: "Certifications", icon: BadgeCheck, items: certifications },
-  { title: "Mentoring & teaching", icon: Award, items: recognition },
+const groups: { title: string; items: Credential[] }[] = [
+  { title: "Education", items: education },
+  { title: "Certifications", items: certifications },
+  { title: "Mentoring & teaching", items: recognition },
 ];
 
 export function Credentials() {
   return (
-    <Section id="credentials" label="Credentials" title="Education and certifications">
+    <Section id="credentials" label="Education" title="Education and certifications" tone="raised">
       <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-        {columns.map(({ title, icon: Icon, items }) => (
+        {groups.map(({ title, items }) => (
           <div key={title}>
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-              <Icon className="size-5 text-accent" aria-hidden="true" />
-              {title}
-            </h3>
-            <ul className="mt-5 space-y-5 border-t border-line pt-5">
-              {items.map((item) => (
-                <li key={`${item.title}-${item.issuer}`}>
-                  <p className="font-medium leading-snug">{item.title}</p>
-                  <p className="mt-0.5 text-sm text-muted">
-                    {item.issuer}
-                    {item.period ? `, ${item.period}` : ""}
-                  </p>
-                  {item.detail ? <p className="mt-1 text-sm text-subtle">{item.detail}</p> : null}
-                </li>
-              ))}
+            <h3 className="text-lg">{title}</h3>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {items.map((item) =>
+                title === "Mentoring & teaching" ? (
+                  <li key={`${item.title}-${item.issuer}`} className="py-3">
+                    {item.title} at {item.issuer}.
+                  </li>
+                ) : (
+                  <li key={`${item.title}-${item.issuer}`} className="grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+                    <div>
+                      <p className="font-semibold leading-snug">{item.title}</p>
+                      <p className="mt-0.5 text-sm text-muted">{item.issuer}</p>
+                      {item.detail ? <p className="mt-1 text-sm text-subtle">{item.detail}</p> : null}
+                    </div>
+                    {item.period ? <p className="text-sm text-muted sm:text-right">{item.period}</p> : null}
+                  </li>
+                ),
+              )}
             </ul>
           </div>
         ))}

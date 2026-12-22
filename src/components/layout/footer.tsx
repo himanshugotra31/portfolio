@@ -27,7 +27,13 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
           </ul>
         </nav>
         <p className="text-sm text-subtle">
-          © <CurrentYear initialYear={buildYear} /> {site.name}
+          <a href={`mailto:${site.email}`} className="hover:text-ink">
+            {site.email}
+          </a>
+          <span className="sr-only">. </span>
+          <span className="block">
+            © <CurrentYear initialYear={buildYear} /> {site.name}
+          </span>
         </p>
       </div>
       <BackToTop />

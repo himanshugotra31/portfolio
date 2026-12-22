@@ -5,7 +5,7 @@ export const education: Credential[] = [
   {
     title: "Bachelor of Engineering, Computer Science and Engineering",
     issuer: site.university,
-    period: "2019 – 2023",
+    period: "2019 to 2023",
   },
 ];
 
@@ -15,10 +15,6 @@ export const certifications: Credential[] = [
 ];
 
 export const recognition: Credential[] = [
-  {
-    title: "Mentor",
-    issuer: "Scaler Academy",
-    detail: "Guided 20+ students and professionals.",
-  },
+  { title: "Mentored 20+ students and professionals", issuer: "Scaler Academy" },
   { title: "Teaching Assistant", issuer: site.university },
 ];

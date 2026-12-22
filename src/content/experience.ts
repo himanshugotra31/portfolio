@@ -10,7 +10,7 @@ export const roles: Role[] = [
     id: "role-quadrafort",
     organization: site.currentCompany,
     title: site.currentRole,
-    period: "Mar 2023 – Present",
+    period: "Mar 2023 to present",
     location: site.location,
     kind: "Full-time",
     summary:
@@ -26,6 +26,15 @@ export const roles: Role[] = [
       "Managed development workflows with Git, Jira and Agile practices.",
     ],
     stack: ["PHP", "CodeIgniter", "MySQL", "Redis", "REST APIs", "JWT", "CTI/VoIP", "Git", "Jira"],
+  },
+  {
+    id: "role-jv-technologies",
+    organization: "JV Technologies",
+    title: "Summer Intern",
+    period: "Jun 2022 to Aug 2022",
+    kind: "Internship",
+    summary: "Three-month summer internship.",
+    highlights: [],
   },
   {
     id: "role-scaler",

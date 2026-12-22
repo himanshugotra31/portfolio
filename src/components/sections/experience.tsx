@@ -10,14 +10,14 @@ import { cn } from "@/lib/utils";
 
 /**
  * Experience as a list/detail switcher: choose a role on the left, read it on
- * the right. Each role has its own link (#role-…) so it can be shared directly.
+ * the right. Each role has its own link (#role-...) so it can be shared directly.
  */
 export function Experience() {
   const [activeId, setActiveId] = useState(roles[0]?.id);
   const reduce = useReducedMotion();
   const role = roles.find((r) => r.id === activeId) ?? roles[0];
 
-  // Open the right role when the page is loaded with a #role-… hash.
+  // Open the right role when the page is loaded with a #role-... hash.
   useEffect(() => {
     const fromHash = () => {
       const id = window.location.hash.slice(1);
@@ -60,7 +60,7 @@ export function Experience() {
                 onClick={() => select(r.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={cn(
-                  "group relative min-w-[13rem] shrink-0 rounded-xl border px-4 py-3.5 text-left transition-colors lg:min-w-0",
+                  "group relative min-w-[13rem] shrink-0 rounded-panel border px-4 py-3.5 text-left motion-safe:transition-colors lg:min-w-0",
                   selected
                     ? "border-line-strong bg-surface"
                     : "border-transparent hover:bg-surface/60",
@@ -85,7 +85,7 @@ export function Experience() {
           })}
         </div>
 
-        <div className="relative min-h-[24rem] rounded-2xl border border-line-strong bg-surface p-6 shadow-soft sm:p-8">
+        <div className="relative rounded-panel border border-line-strong bg-surface p-6 sm:p-8">
           <AnimatePresence mode="wait" initial={false}>
             <motion.article
               key={role.id}
@@ -108,9 +108,10 @@ export function Experience() {
                 </div>
               </div>
 
-              <p className="mt-6 max-w-[65ch] text-lg leading-relaxed">{role.summary}</p>
+              <p className="mt-5 max-w-[65ch] text-lg leading-relaxed">{role.summary}</p>
 
-              <ul className="mt-6 space-y-3">
+              {role.highlights.length ? (
+              <ul className="mt-5 space-y-2.5">
                 {role.highlights.map((h) => (
                   <li key={h} className="flex gap-3 text-muted">
                     <span aria-hidden="true" className="mt-[0.6rem] size-1.5 shrink-0 rounded-full bg-accent" />
@@ -118,8 +119,9 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
+              ) : null}
 
-              {role.stack?.length ? <TagList items={role.stack} className="mt-8" /> : null}
+              {role.stack?.length ? <TagList items={role.stack} className="mt-6" /> : null}
             </motion.article>
           </AnimatePresence>
         </div>
@@ -128,10 +130,10 @@ export function Experience() {
   );
 }
 
-/** "Mar 2023 – Present" → "2023–now" */
+/** "Mar 2023 to present" becomes "2023 to now" */
 function shortPeriod(period: string) {
   const years = period.match(/\d{4}/g) ?? [];
   const ongoing = /present/i.test(period);
   if (!years.length) return period;
-  return ongoing ? `${years[0]}–now` : years.join("–");
+  return ongoing ? `${years[0]} to now` : [...new Set(years)].join(" to ");
 }

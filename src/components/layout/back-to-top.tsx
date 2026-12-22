@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -22,11 +21,11 @@ export function BackToTop() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={cn(
-        "fixed bottom-5 right-5 z-40 grid size-11 place-items-center rounded-full border border-line-strong bg-surface text-ink shadow-soft transition-all duration-300 hover:border-accent hover:text-accent sm:bottom-8 sm:right-8",
+        "fixed bottom-5 right-5 z-40 grid size-11 place-items-center rounded-panel border border-line-strong bg-surface text-ink transition-all duration-300 hover:border-accent hover:text-accent sm:bottom-8 sm:right-8",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
       )}
     >
-      <ArrowUp className="size-4" aria-hidden="true" />
+      <span aria-hidden="true">↑</span>
     </a>
   );
 }

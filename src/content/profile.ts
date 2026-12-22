@@ -8,11 +8,10 @@ import type { FocusArea } from "./types";
 export const about = {
   heading: "Engineer first, whatever the stack",
   lead:
-    "I'm a software engineer who likes building scalable applications, untangling hard engineering problems and turning ideas into technology people actually use.",
+    "I work on the server side of business software: the APIs, the database tuning and the integrations that pass data from one system to the next.",
   paragraphs: [
     `Across ${experience.label} in backend and full stack development, I've worked on enterprise applications, RESTful APIs, database optimisation, system integrations and performance work. Much of that foundation was built with PHP, CodeIgniter, Java, Spring Boot and MySQL, but I pick tools for the problem, not the other way round.`,
     "Lately I've been expanding into forward deployed engineering, agentic AI and AI-powered applications, with a focus on connecting what models can do to real business workflows.",
-    "I enjoy the whole lifecycle: understanding the problem, designing the architecture, then building, integrating and delivering something that works.",
   ],
 };
 
