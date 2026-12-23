@@ -60,9 +60,10 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href={variant === "home" ? "#top" : "/"}
-          className="font-display text-[1.0625rem] font-extrabold text-ink tracking-[-0.02em] transition-colors hover:text-accent"
+          aria-label={`${site.name}, back to top`}
+          className="grid size-10 place-items-center rounded-lg border border-line-strong font-display text-sm font-bold tracking-tight transition-colors hover:border-accent hover:text-accent"
         >
-          {site.name}
+          {site.initials}
         </Link>
 
         {variant === "home" ? (

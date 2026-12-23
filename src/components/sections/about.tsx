@@ -4,9 +4,9 @@ import { about, focusAreas } from "@/content/profile";
 
 export function About() {
   return (
-    <Section id="about" label="About" title={about.heading} intro={about.lead}>
+    <Section id="about" label="About" title={about.heading}>
       <div className="max-w-[65ch] space-y-4 text-muted">
-        {about.paragraphs.map((p) => (
+        {[about.lead, ...about.paragraphs].map((p) => (
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
       </div>

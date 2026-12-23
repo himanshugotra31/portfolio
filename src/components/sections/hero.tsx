@@ -36,8 +36,8 @@ export function Hero() {
             <LinkButton href={hero.primaryCta.href} variant="secondary">
               {hero.primaryCta.label}
             </LinkButton>
-            <a href={`mailto:${site.email}`} className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
-              {site.email}
+            <a href={hero.secondaryCta.href} className="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
+              {hero.secondaryCta.label}
             </a>
           </div>
 

@@ -37,6 +37,8 @@ const phone = "+91-9675066299";
 
 export const site = {
   name: "Himanshu Gotra",
+  /** Shown as the logo mark in the header. */
+  initials: "HG",
   /** Your headline role. Used in the page title, footer and structured data. */
   title: "Full Stack Engineer",
   /** Current job, shown in the hero and About stats. */
