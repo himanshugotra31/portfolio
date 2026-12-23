@@ -57,7 +57,7 @@ export function Header({ variant = "home", back = { href: "/", label: "Home" } }
         scrolled ? "border-line bg-base" : "border-transparent bg-base",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[88rem] items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href={variant === "home" ? "#top" : "/"}
           aria-label={`${site.name}, back to top`}

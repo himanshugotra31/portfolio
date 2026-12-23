@@ -20,7 +20,7 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-14 sm:py-20">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
+      <div className="mx-auto grid w-full max-w-[88rem] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
         <div>
           <h2 id="contact-title" className="text-[2.5rem] leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-[3.25rem]">
             Contact

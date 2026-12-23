@@ -8,7 +8,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
   const buildYear = istYear();
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex w-full max-w-[88rem] flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div className="text-sm text-muted">
           <p className="font-medium text-ink">{site.name}</p>
           <p>

@@ -22,7 +22,7 @@ export function Section({ id, label, title, intro, children, className, tone = "
       aria-labelledby={`${id}-title`}
       className={cn("border-t border-line py-14 sm:py-20", tone === "raised" && "bg-surface/40", className)}
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-8">
         <header className="mb-8 max-w-2xl sm:mb-10">
           <p className="mb-3 text-sm font-semibold text-accent">{label}</p>
           <h2 id={`${id}-title`} className="text-3xl tracking-[-0.02em] sm:text-[2.5rem]">

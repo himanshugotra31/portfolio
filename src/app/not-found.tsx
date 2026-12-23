@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div id="top">
       <Header variant="detail" />
-      <main id="main" className="mx-auto flex min-h-[70svh] w-full max-w-6xl flex-col justify-center px-5 py-24 sm:px-8">
+      <main id="main" className="mx-auto flex min-h-[70svh] w-full max-w-[88rem] flex-col justify-center px-5 py-24 sm:px-8">
         <p className="font-display text-sm font-semibold text-accent">404</p>
         <h1 className="mt-3 text-5xl font-semibold sm:text-6xl">This page doesn&apos;t exist</h1>
         <p className="mt-5 max-w-[50ch] text-lg text-muted">

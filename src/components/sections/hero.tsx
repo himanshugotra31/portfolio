@@ -12,7 +12,7 @@ import { hero, site } from "@/config/site.config";
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="-mt-16 pt-16">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:py-16">
+      <div className="mx-auto grid w-full max-w-[88rem] items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:py-16">
         <div>
           <h1
             id="hero-title"
